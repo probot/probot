@@ -5,35 +5,23 @@ import { loadPackageJson } from "../../src/helpers/load-package-json.js";
 
 describe("isSupportedRuntime", () => {
   const { engines } = loadPackageJson();
-  it(`engines value is set to "^20.18.1 || >= 22"`, () => {
-    expect(engines!.node).toBe("^20.18.1 || >= 22");
+  it(`engines value is set to ">= 24"`, () => {
+    expect(engines!.node).toBe(">= 24");
   });
 
-  it("returns true if node is bigger or equal v20.18.1 or v22", () => {
+  it("returns true if node is bigger or equal v24", () => {
     expect(
       isSupportedRuntime({ process: { versions: { node: "20.18.1" } } }),
-    ).toBe(true);
+    ).toBe(false);
     expect(
       isSupportedRuntime({ process: { versions: { node: "22.0.0" } } }),
-    ).toBe(true);
+    ).toBe(false);
     expect(
-      isSupportedRuntime({ process: { versions: { node: "23.0.0" } } }),
+      isSupportedRuntime({ process: { versions: { node: "24.0.0" } } }),
     ).toBe(true);
   });
 
-  it("returns false if node is smaller than v20.18.1 or v22.0.0", () => {
-    expect(
-      isSupportedRuntime({ process: { versions: { node: "17.0.0" } } }),
-    ).toBe(false);
-    expect(
-      isSupportedRuntime({ process: { versions: { node: "17.9.0" } } }),
-    ).toBe(false);
-    expect(
-      isSupportedRuntime({ process: { versions: { node: "17.9.9" } } }),
-    ).toBe(false);
-    expect(
-      isSupportedRuntime({ process: { versions: { node: "18.0.0" } } }),
-    ).toBe(false);
+  it("returns false if node is smaller than v24", () => {
     expect(
       isSupportedRuntime({ process: { versions: { node: "20.16.9" } } }),
     ).toBe(false);

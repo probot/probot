@@ -1,6 +1,6 @@
 import { resolve } from "import-meta-resolve";
 import { pathToFileURL } from "node:url";
-import type { ApplicationFunction } from "../types.js";
+import type { ApplicationFunction } from "@probot/app/internal";
 
 type ImportMetaResolve = (specifier: string, parent?: string) => string;
 export const resolveAppFunction = async (

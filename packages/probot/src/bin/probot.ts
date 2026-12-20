@@ -2,9 +2,9 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
-import { detectRuntime } from "../helpers/detect-runtime.js";
+import { detectRuntime } from "@probot/app/internal";
 import { isSupportedRuntime } from "../helpers/is-supported-runtime.js";
-import { loadPackageJson } from "../helpers/load-package-json.js";
+import { loadPackageJson } from "@probot/server/internal";
 import { applyEnv } from "../helpers/apply-env.js";
 import { run } from "../run.js";
 import { receive } from "./receive.js";

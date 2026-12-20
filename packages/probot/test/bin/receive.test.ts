@@ -8,13 +8,15 @@ const mocks = vi.hoisted(() => ({
   Probot: vi.fn(),
 }));
 
-vi.mock("../../src/helpers/get-log.js", () => ({
+vi.mock(import("@probot/app/internal"), async (importOriginal) => ({
+  ...(await importOriginal()),
   getLog: mocks.getLog,
+  Probot:
+    mocks.Probot as unknown as typeof import("@probot/app/internal").Probot,
 }));
 vi.mock("../../src/helpers/resolve-app-function.js", () => ({
   resolveAppFunction: mocks.resolveAppFunction,
 }));
-vi.mock("../../src/probot.js", () => ({ Probot: mocks.Probot }));
 vi.mock("@probot/get-private-key", () => ({
   getPrivateKey: vi.fn(() => {
     throw new Error("missing private key");
@@ -22,9 +24,8 @@ vi.mock("@probot/get-private-key", () => ({
 }));
 
 afterAll(() => {
-  vi.doUnmock("../../src/helpers/get-log.js");
+  vi.doUnmock("@probot/app/internal");
   vi.doUnmock("../../src/helpers/resolve-app-function.js");
-  vi.doUnmock("../../src/probot.js");
   vi.doUnmock("@probot/get-private-key");
   vi.resetModules();
 });

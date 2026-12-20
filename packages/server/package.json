@@ -1,0 +1,59 @@
+{
+  "name": "@probot/server",
+  "version": "0.0.0-development",
+  "description": "HTTP server for running Probot applications",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/probot/probot.git",
+    "directory": "packages/server"
+  },
+  "homepage": "https://probot.github.io",
+  "license": "ISC",
+  "type": "module",
+  "exports": {
+    ".": {
+      "@probot/source": "./src/index.ts",
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./internal": {
+      "@probot/source": "./src/internal.ts",
+      "types": "./lib/internal.d.ts",
+      "default": "./lib/internal.js"
+    }
+  },
+  "files": [
+    "lib"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "rm:lib": "node -e \"(require('fs').rmSync('lib', { recursive: true, force: true }));\"",
+    "lint": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\" tsconfig.json package.json --end-of-line auto",
+    "lint:fix": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\" tsconfig.json package.json --end-of-line auto",
+    "pretest": "npm run rm:lib && npm run build && tsc --noEmit -p test",
+    "typecheck": "tsc -p tsconfig.typecheck.json",
+    "prepare:static-files": "node ./scripts/prepare-static-files-to-ts.js"
+  },
+  "dependencies": {
+    "@octokit/types": "^18.0.0",
+    "@octokit/webhooks": "^14.1.2",
+    "@probot/app": "0.0.0-development",
+    "npx-import-light": "^1.0.0",
+    "pino": "^10.0.0",
+    "pino-http": "^11.0.0",
+    "yaml": "^2.8.1"
+  },
+  "devDependencies": {
+    "@octokit/webhooks-examples": "^7.3.1",
+    "@octokit/webhooks-methods": "^6.0.0",
+    "fetch-mock": "^12.0.0",
+    "get-port": "^7.0.0",
+    "smee-client": "^5.0.0"
+  },
+  "engines": {
+    "node": "^20.18.1 || >= 22"
+  },
+  "publishConfig": {
+    "provenance": true
+  }
+}

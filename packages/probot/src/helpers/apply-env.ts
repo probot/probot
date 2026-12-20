@@ -1,4 +1,4 @@
-import { loadEnv } from "./load-env.js";
+import { loadEnv } from "@probot/server/internal";
 
 interface ApplyEnvOptions {
   path?: string;

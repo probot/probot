@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -45,6 +45,18 @@ const checkForFixedNpxImport = (
   return matchesFound;
 };
 
+// npxImport calls can live in any workspace package, so scan all of their sources.
+const packagesDir = join(__dirname, "../..");
+const sourceDirs = readdirSync(packagesDir)
+  .map((name) => join(packagesDir, name, "src"))
+  .filter((dir) => existsSync(dir));
+
+const countFixedNpxImports = (pkg: string, version: string): number =>
+  sourceDirs.reduce(
+    (count, dir) => count + checkForFixedNpxImport(dir, pkg, version),
+    0,
+  );
+
 describe("smee-client", () => {
   it("should be ensured that smee-client is the same version as in the package-lock.json", () => {
     expect(
@@ -52,8 +64,7 @@ describe("smee-client", () => {
     ).toBe("string");
     expect(packageLockJson.packages["node_modules/smee-client"].dev).toBe(true);
     expect(
-      checkForFixedNpxImport(
-        join(__dirname, "../src"),
+      countFixedNpxImports(
         "smee-client",
         packageLockJson.packages["node_modules/smee-client"].version,
       ),
@@ -71,8 +82,7 @@ describe("ioredis", () => {
       ).toBe("string");
       expect(packageLockJson.packages["node_modules/ioredis"].dev).toBe(true);
       expect(
-        checkForFixedNpxImport(
-          join(__dirname, "../src"),
+        countFixedNpxImports(
           "ioredis",
           packageLockJson.packages["node_modules/ioredis"].version,
         ),

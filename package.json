@@ -2,7 +2,10 @@
   "name": "probot-monorepo",
   "private": true,
   "workspaces": [
-    "packages/*"
+    "packages/app",
+    "packages/node-middleware",
+    "packages/server",
+    "packages/probot"
   ],
   "scripts": {
     "build": "npm run build --workspaces --if-present",
@@ -21,11 +24,17 @@
     "test:redis": "npm run redis:start && REDIS_URL=127.0.0.1 vitest run --testTimeout 10000 ; npm run redis:stop"
   },
   "devDependencies": {
+    "@octokit/tsconfig": "^4.0.0",
     "@sebbo2002/semantic-release-jsr": "^4.0.3",
+    "@types/node": "^26.0.0",
+    "@vitest/coverage-v8": "^5.0.0",
+    "@vitest/ui": "^5.0.0",
+    "prettier": "^3.0.3",
     "semantic-release": "^25.0.9",
     "semantic-release-monorepo": "^8.0.2",
     "semantic-release-plugin-update-version-in-files": "^2.1.0",
     "typescript": "^6.0.0",
+    "vite": "^8.4.4",
     "vitest": "^5.0.0"
   },
   "type": "module"

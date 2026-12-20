@@ -5,23 +5,23 @@ import type {
   ApplicationFunction,
   Env,
   Options,
-  ServerOptions,
   StripUndefined,
-} from "./types.js";
-import type { ProbotOctokit } from "./octokit/probot-octokit.js";
-import type { SmeeClientModule } from "./helpers/webhook-proxy.js";
-import { setupAppFactory } from "./apps/setup.js";
-import { getLog } from "./helpers/get-log.js";
+} from "@probot/app/internal";
+import type { ServerOptions, SmeeClientModule } from "@probot/server/internal";
+import type { ProbotOctokit } from "@probot/app/internal";
+import {
+  setupAppFactory,
+  defaultApp as defaultAppHandler,
+  defaultWebhookPath,
+  Server,
+  isProduction,
+  updateEnv,
+} from "@probot/server/internal";
+import { getLog, Probot, validateLogLevel } from "@probot/app/internal";
 import { readCliOptions } from "./bin/read-cli-options.js";
 import { readEnvOptions } from "./bin/read-env-options.js";
-import { defaultApp as defaultAppHandler } from "./apps/default.js";
-import { defaultWebhookPath, Server } from "./server/server.js";
 import { resolveAppFunction } from "./helpers/resolve-app-function.js";
-import { isProduction } from "./helpers/is-production.js";
-import { updateEnv } from "./helpers/update-env.js";
-import { Probot } from "./probot.js";
 import { applyEnv } from "./helpers/apply-env.js";
-import { validateLogLevel } from "./helpers/validate-log-level.js";
 
 type AdditionalOptions = {
   env?: Env;

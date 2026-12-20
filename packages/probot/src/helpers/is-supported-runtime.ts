@@ -1,4 +1,4 @@
-import { detectRuntime, type GlobalThis } from "./detect-runtime.js";
+import { detectRuntime, type GlobalThis } from "@probot/app/internal";
 
 export function isSupportedRuntime(globalThis: GlobalThis): boolean {
   switch (detectRuntime(globalThis)) {

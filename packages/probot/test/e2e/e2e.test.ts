@@ -14,9 +14,8 @@ import { describe, expect, it } from "vitest";
 
 import { sign } from "@octokit/webhooks-methods";
 
-import { getPayload } from "../../src/helpers/get-payload.js";
-import { getRuntimeName } from "../../src/helpers/get-runtime-name.js";
-import { detectRuntime } from "../../src/helpers/detect-runtime.js";
+import { getPayload, getRuntimeName } from "@probot/server/internal";
+import { detectRuntime } from "@probot/app/internal";
 
 type RequestHandler = (req: IncomingMessage, res: ServerResponse) => void;
 

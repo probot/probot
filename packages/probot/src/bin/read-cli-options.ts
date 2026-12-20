@@ -2,9 +2,8 @@ import { parseArgs } from "node:util";
 import { getPrivateKey } from "@probot/get-private-key";
 import type { Options as PinoOptions } from "@probot/pino";
 
-import type { Env, Options } from "../types.js";
-import { validateLogLevel } from "../helpers/validate-log-level.js";
-import { validateLogFormat } from "../helpers/validate-log-format.js";
+import type { Env, Options } from "@probot/app/internal";
+import { validateLogLevel, validateLogFormat } from "@probot/app/internal";
 
 function printHelp() {
   console.log(`Usage: probot-run [options] <apps...>

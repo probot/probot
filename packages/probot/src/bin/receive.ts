@@ -11,12 +11,14 @@ import { applyEnv } from "../helpers/apply-env.js";
 
 applyEnv();
 
-import { getLog } from "../helpers/get-log.js";
-import { Probot } from "../probot.js";
+import {
+  getLog,
+  Probot,
+  validateLogFormat,
+  validateLogLevel,
+} from "@probot/app/internal";
 
 import { resolveAppFunction } from "../helpers/resolve-app-function.js";
-import { validateLogFormat } from "../helpers/validate-log-format.js";
-import { validateLogLevel } from "../helpers/validate-log-level.js";
 
 function printHelp() {
   console.log(`Usage: probot receive [options] [path/to/app.js...]

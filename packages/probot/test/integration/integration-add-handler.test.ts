@@ -23,8 +23,8 @@ import {
   run as probotRun,
   type ApplicationFunction,
 } from "../../src/index.js";
-import { getPrintableHost } from "../../src/helpers/get-printable-host.js";
-import { detectRuntime } from "../../src/helpers/detect-runtime.js";
+import { getPrintableHost } from "@probot/server/internal";
+import { detectRuntime } from "@probot/app/internal";
 import { MockSmeeClient } from "../utils.js";
 
 const run: typeof probotRun = (app, options) =>

@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 
 import { isSupportedRuntime } from "../../src/helpers/is-supported-runtime.js";
-import { loadPackageJson } from "../../src/helpers/load-package-json.js";
+import { loadPackageJson } from "@probot/server/internal";
 
 describe("isSupportedRuntime", () => {
   const { engines } = loadPackageJson();

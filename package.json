@@ -97,7 +97,7 @@
     "default": "./lib/index.js"
   },
   "engines": {
-    "node": "^20.18.1 || >= 22"
+    "node": ">= 24"
   },
   "release": {
     "plugins": [

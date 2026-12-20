@@ -5,7 +5,6 @@
     "noFallthroughCasesInSwitch": true,
     "pretty": true,
     "sourceMap": false,
-    "outDir": "./lib",
     "skipLibCheck": true,
     "noImplicitAny": true,
     "declaration": true,
@@ -14,9 +13,7 @@
     "strict": true,
     "strictNullChecks": true,
     "erasableSyntaxOnly": true,
-    "rootDir": "./src",
     "types": ["node"]
   },
-  "include": ["src/**/*"],
   "compileOnSave": false
 }

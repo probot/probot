@@ -30,7 +30,10 @@ jobs:
         run: npm ci
       - name: Build
         run: npm run build
+      - name: Copy LICENSE into the package
+        run: cp LICENSE packages/probot/
       - name: Release
+        working-directory: packages/probot
         run: npx semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

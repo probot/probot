@@ -1,123 +1,41 @@
 {
-  "name": "probot",
-  "version": "0.0.0-development",
-  "description": "A framework for building GitHub Apps to automate and improve your workflow",
-  "repository": "github:probot/probot",
-  "main": "lib/index.js",
-  "types": "./lib/index.d.ts",
-  "bin": {
-    "probot": "./bin/probot.js"
-  },
+  "name": "probot-monorepo",
+  "private": true,
+  "workspaces": [
+    "packages/app",
+    "packages/node-middleware",
+    "packages/server",
+    "packages/probot"
+  ],
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "rm:lib": "node -e \"(require('fs').rmSync('lib', { recursive: true, force: true }));\"",
-    "lint": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\" \"docs/*.md\" *.md tsconfig.json package.json --end-of-line auto",
-    "lint:fix": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\" \"docs/*.md\" *.md tsconfig.json package.json --end-of-line auto",
-    "prepare:static-files": "node ./scripts/prepare-static-files-to-ts.js",
-    "pretest": "npm run rm:lib && npm run build && tsc --noEmit -p test",
-    "redis:start": "docker run -p 6379:6379 --name probot-redis -d --rm redis",
-    "redis:stop": "docker stop probot-redis",
-    "start": "node ./bin/probot.js",
+    "build": "npm run build --workspaces --if-present",
+    "rm:lib": "npm run rm:lib --workspaces --if-present",
+    "lint": "prettier --check \"docs/*.md\" \"*.md\" tsconfig.json package.json --end-of-line auto && npm run lint --workspaces --if-present",
+    "lint:fix": "prettier --write \"docs/*.md\" \"*.md\" tsconfig.json package.json --end-of-line auto && npm run lint:fix --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "doc": "npm run doc --workspaces --if-present",
+    "pretest": "npm run pretest --workspaces --if-present",
     "test": "vitest run",
     "test:code": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:dev": "vitest --ui --coverage",
-    "test:redis": "npm run redis:start && REDIS_URL=127.0.0.1 vitest run --testTimeout 10000 ; npm run redis:stop",
-    "typecheck": "tsc -p tsconfig.typecheck.json",
-    "doc": "typedoc --options .typedoc.json --plugin .typedoc/typedoc_ga.mjs"
-  },
-  "files": [
-    "lib",
-    "bin",
-    "static",
-    "views",
-    "!lib/index.jsr.*"
-  ],
-  "keywords": [
-    "probot",
-    "github-apps",
-    "github",
-    "automation",
-    "robots",
-    "workflow"
-  ],
-  "homepage": "https://probot.github.io",
-  "author": "Brandon Keepers",
-  "license": "ISC",
-  "dependencies": {
-    "@fastify/deepmerge": "3.2.4",
-    "@octokit/core": "^7.0.3",
-    "@octokit/plugin-enterprise-compatibility": "^6.0.1",
-    "@octokit/plugin-paginate-rest": "^16.0.0",
-    "@octokit/plugin-rest-endpoint-methods": "^18.0.0",
-    "@octokit/plugin-retry": "^8.0.1",
-    "@octokit/plugin-throttling": "^11.0.1",
-    "@octokit/request": "^10.0.3",
-    "@octokit/types": "^18.0.0",
-    "@octokit/webhooks": "^14.1.2",
-    "@probot/get-private-key": "^2.1.1",
-    "@probot/octokit-plugin-config": "^4.0.0",
-    "@probot/pino": "^5.0.1",
-    "bottleneck": "^2.19.5",
-    "import-meta-resolve": "^4.1.0",
-    "npx-import-light": "^1.0.0",
-    "octokit-auth-probot": "^4.0.1",
-    "package-config": "^5.0.0",
-    "pino": "^10.0.0",
-    "pino-http": "^11.0.0",
-    "toad-cache": "^3.7.0",
-    "yaml": "^2.8.1"
+    "redis:start": "docker run -p 6379:6379 --name probot-redis -d --rm redis",
+    "redis:stop": "docker stop probot-redis",
+    "test:redis": "npm run redis:start && REDIS_URL=127.0.0.1 vitest run --testTimeout 10000 ; npm run redis:stop"
   },
   "devDependencies": {
-    "@octokit/webhooks-types": "^7.6.1",
     "@octokit/tsconfig": "^4.0.0",
-    "@octokit/webhooks-examples": "^7.3.1",
-    "@octokit/webhooks-methods": "^6.0.0",
-    "@sebbo2002/semantic-release-jsr": "^4.0.0",
-    "@types/express": "^5.0.2",
+    "@sebbo2002/semantic-release-jsr": "^4.0.3",
     "@types/node": "^26.0.0",
     "@vitest/coverage-v8": "^5.0.0",
     "@vitest/ui": "^5.0.0",
-    "execa": "^9.5.3",
-    "express": "^5.1.0",
-    "fastify": "^5.3.3",
-    "fetch-mock": "^12.0.0",
-    "get-port": "^7.0.0",
-    "ioredis": "^5.9.3",
     "prettier": "^3.0.3",
-    "semantic-release-plugin-update-version-in-files": "^2.0.0",
-    "smee-client": "^5.0.0",
-    "tsd": "^0.33.0",
-    "typedoc": "^0.28.18",
+    "semantic-release": "^25.0.9",
+    "semantic-release-monorepo": "^8.0.2",
+    "semantic-release-plugin-update-version-in-files": "^2.1.0",
     "typescript": "^6.0.0",
+    "vite": "^8.4.4",
     "vitest": "^5.0.0"
   },
-  "exports": {
-    "types": "./lib/index.d.ts",
-    "default": "./lib/index.js"
-  },
-  "engines": {
-    "node": "^20.18.1 || >= 22"
-  },
-  "release": {
-    "plugins": [
-      "@semantic-release/commit-analyzer",
-      "@semantic-release/release-notes-generator",
-      "@semantic-release/github",
-      "@semantic-release/npm",
-      [
-        "semantic-release-plugin-update-version-in-files",
-        {
-          "files": [
-            "lib/version.*"
-          ]
-        }
-      ],
-      "@sebbo2002/semantic-release-jsr"
-    ]
-  },
-  "type": "module",
-  "publishConfig": {
-    "provenance": true
-  }
+  "type": "module"
 }

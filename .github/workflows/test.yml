@@ -86,7 +86,7 @@ jobs:
       - name: Build
         run: npm run rm:lib && npm run build
       - name: Remove ioredis
-        run: npm uninstall ioredis
+        run: npm uninstall ioredis -w probot
       - name: Test
         run: npm run test:code
         env:

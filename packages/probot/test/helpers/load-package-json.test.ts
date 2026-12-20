@@ -14,9 +14,9 @@ describe("loadPackageJson", () => {
   });
 
   it("returns package.json content if filepath is valid", () => {
-    expect(loadPackageJson(resolve(process.cwd(), "package.json")).name).toBe(
-      "probot",
-    );
+    expect(
+      loadPackageJson(resolve(import.meta.dirname, "../../package.json")).name,
+    ).toBe("probot");
   });
 
   it("returns empty object if file is invalid", () => {

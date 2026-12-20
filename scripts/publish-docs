@@ -28,7 +28,7 @@ git pull origin master
 rm -rf "api/$VERSION"
 
 # Copy over the new docs
-mv ../../out "api/$VERSION"
+mv ../../packages/probot/out "api/$VERSION"
 
 # Update the /api/latest link to point to this version
 ln -sfn "$VERSION" api/latest

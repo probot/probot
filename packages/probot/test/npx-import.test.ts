@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const packageLockJson = JSON.parse(
-  readFileSync(join(__dirname, "../package-lock.json"), "utf8"),
+  readFileSync(join(__dirname, "../../../package-lock.json"), "utf8"),
 );
 
 const npxImportRE = /npxImport(?:<[^>]+>)?\("([^"]+)/gu;

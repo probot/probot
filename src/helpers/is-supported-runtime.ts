@@ -8,10 +8,7 @@ export function isSupportedRuntime(globalThis: GlobalThis): boolean {
       const version = versions.node;
       const [major, minor, patch] = version.split(".", 3).map(Number);
 
-      return (
-        major >= 22 ||
-        (major === 20 && (minor > 18 || (minor === 18 && patch >= 1)))
-      );
+      return major >= 22;
     }
     case "deno": {
       const versions = (globalThis.process as { versions: { deno: string } })

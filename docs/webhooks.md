@@ -60,6 +60,27 @@ export default (app) => {
 };
 ```
 
+### Queuing a slow report
+
+Probot's default Node middleware can send `202` while your handler is still running. That response doesn't tell you whether a job reached the queue.
+
+For a slow report, save the inputs in the handler and run the calculation in a separate worker. Here, `saveReport` waits for the queue to confirm the save.
+
+```js
+import { saveReport } from "./report.js";
+
+export default (app) => {
+  app.on("issues.closed", async (context) => {
+    const { id, created_at, closed_at } = context.payload.issue;
+    await saveReport(context.id, { id, created_at, closed_at });
+  });
+};
+```
+
+Use `context.id` as the job ID and keep it after the report finishes. GitHub [reuses the delivery ID](https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks#use-the-x-github-delivery-header) on redelivery. If someone reopens and closes the same issue, the new delivery gets a different ID.
+
+[Try both cases with a local SQLite worker](https://github.com/primitivesystemsdev/examples/tree/ac3cf7019655264e6b2ee83b0156f12f7d1fd699/examples/probot-webhook).
+
 ## Further Reading
 
 - [GitHub Webhook Events](https://docs.github.com/en/developers/webhooks-and-events)

@@ -19,6 +19,7 @@ Every app can either be deployed stand-alone, or combined with other apps in one
     - [Heroku](#heroku)
     - [Render](#render)
     - [Prisma Compute](#prisma-compute)
+    - [Simafri](#simafri)
   - [As serverless function](#as-serverless-function)
     - [AWS Lambda](#aws-lambda)
     - [Azure Functions](#azure-functions)
@@ -165,6 +166,63 @@ Probot runs like any other Node app on [Render](https://render.com/). After [cre
 1.  Your app should be up and running! To verify that your app is receiving webhook data, you can tail your app's logs:
 
         $ npx prisma service logs my-probot-app.web --follow
+
+#### Simafri
+
+[Simafri](https://www.simafri.com/en/managed-vps/) hosts managed VPS, Linux servers that its team updates and monitors. Your app runs there in a container, behind [Caddy](https://caddyserver.com/) for HTTPS. After [creating the GitHub App](#register-the-github-app):
+
+1.  Copy your app to the server, and add this `compose.yaml` next to the `Dockerfile` that `create-probot-app` generated:
+
+        services:
+          bot:
+            build:
+              context: .
+              network: host
+            init: true
+            restart: unless-stopped
+            ports:
+              - 127.0.0.1:3000:3000
+            environment:
+              HOST: 0.0.0.0
+              APP_ID: ${APP_ID:?}
+              WEBHOOK_SECRET: ${WEBHOOK_SECRET:?}
+              PRIVATE_KEY_PATH: /run/secrets/private-key
+            secrets:
+              - private-key
+        secrets:
+          private-key:
+            file: ./private-key.pem
+
+    - Be sure to keep `HOST`: Probot listens on `localhost` by default, which nothing outside the container can reach.
+    - With `:?`, Docker Compose refuses to start while `APP_ID` or `WEBHOOK_SECRET` is missing.
+    - `network: host` is for the build only: it gives `npm` the DNS servers of the host.
+
+1.  In the same folder, save your private key as `private-key.pem`, and create a `.env` file, replacing the `APP_ID` and `WEBHOOK_SECRET` with the values for those variables:
+
+        APP_ID=aaa
+        WEBHOOK_SECRET=bbb
+
+1.  Start the app:
+
+        $ docker compose up -d --build
+
+1.  Point a domain to the server and add it to `/etc/caddy/Caddyfile`, then run `systemctl reload caddy`. Caddy obtains the certificate, and keeps the deliveries that arrive while the app restarts, since GitHub does not send them again by itself:
+
+        my-probot-app.example.com {
+          reverse_proxy 127.0.0.1:3000 {
+            request_buffers 25MB
+            lb_try_duration 8s
+            lb_retry_match method POST
+          }
+        }
+
+1.  Go back to your [app settings page](https://github.com/settings/apps) and update the **Webhook URL** to the URL of your deployment, including the default webhook path, e.g. `https://my-probot-app.example.com/api/github/webhooks`.
+
+1.  Your app should be up and running! To verify that your app is receiving webhook data, you can tail your app's logs:
+
+        $ docker compose logs -f
+
+The [Simafri guide for Probot](https://www.simafri.com/en/guides/host-a-probot-app/) adds a smaller image, a signed test delivery, backups and updates.
 
 ### As serverless function
 
